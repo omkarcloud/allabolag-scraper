@@ -1,0 +1,13 @@
+services:
+  allabolag-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Optional: leave this unset to go out from your own connection, which works from
+      # Sweden, the rest of Europe and the US. Allabolag answers HTTP 403 "Request blocked"
+      # in some countries (India, Korea and Taiwan were refused): from there, set a
+      # datacenter proxy in Europe.
+      # - ALLABOLAG_PROXY=http://user:pass@host:port
